@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS — Legal & Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0a0a0a; --bg-2:#141414; --bg-3:#1c1c1c; --border:rgba(255,255,255,0.08); --border-hi:rgba(255,255,255,0.22); --text-1:#f2f2f2; --text-2:#888; --text-3:#444; --gold:#c9a84c; --gold-dim:rgba(201,168,76,0.12); }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text-1);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+    .page-header{height:64px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 32px;justify-content:space-between}
+    .brand{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.04em;color:var(--text-1);text-decoration:none}
+    .back-link{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--text-2);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 200ms}
+    .back-link:hover{color:var(--text-1)}
+    .tabs-bar{border-bottom:1px solid var(--border);background:var(--bg-2);overflow-x:auto;scrollbar-width:none}
+    .tabs-bar::-webkit-scrollbar{display:none}
+    .tabs-inner{display:flex;max-width:900px;margin:0 auto;padding:0 24px}
+    .tab-btn{padding:16px 24px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);background:none;border:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all 200ms}
+    .tab-btn:hover{color:var(--text-1)}
+    .tab-btn.active{color:var(--text-1);border-bottom-color:var(--gold)}
+    .content-area{max-width:900px;margin:0 auto;padding:56px 24px 80px}
+    .page-section{display:none}
+    .page-section.active{display:block}
+    .section-header{margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+    .section-eyebrow{font-size:9px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:block}
+    .section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.04em;color:var(--text-1);margin-bottom:16px;line-height:1}
+    .section-date{font-size:11px;color:var(--text-3);letter-spacing:.1em}
+    .prose h2{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:-.02em;color:var(--text-1);margin:40px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    .prose h2:first-child{margin-top:0}
+    .prose p{font-size:14px;font-weight:300;line-height:1.9;color:var(--text-2);margin-bottom:16px}
+    .prose ul{list-style:none;padding:0;margin-bottom:20px}
+    .prose ul li{font-size:14px;font-weight:300;line-height:1.8;color:var(--text-2);padding:8px 0 8px 18px;border-bottom:1px solid rgba(255,255,255,.04);position:relative}
+    .prose ul li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:1px;background:var(--gold)}
+    .highlight-box{background:var(--gold-dim);border:1px solid rgba(201,168,76,.25);padding:20px 24px;margin:28px 0}
+    .highlight-box p{color:var(--text-1)!important;font-size:13px!important;margin:0!important}
+    .highlight-box strong{color:var(--gold)}
+    .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:32px 0}
+    .contact-card{background:var(--bg-2);border:1px solid var(--border);padding:24px 20px;transition:border-color 200ms}
+    .contact-card:hover{border-color:var(--border-hi)}
+    .contact-card-icon{font-size:20px;margin-bottom:12px;display:block}
+    .contact-card-label{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;display:block}
+    .contact-card-val{font-size:13px;font-weight:500;color:var(--text-1);text-decoration:none;display:block}
+    .contact-card-val:hover{color:var(--gold)}
+    .contact-card-sub{font-size:11px;color:var(--text-2);margin-top:4px;font-weight:300}
+    .steps{margin:28px 0}
+    .step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border)}
+    .step:last-child{border-bottom:none}
+    .step-num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;letter-spacing:-.05em;color:var(--text-3);flex-shrink:0;line-height:1;min-width:40px}
+    .step-content h3{font-size:13px;font-weight:700;letter-spacing:.05em;color:var(--text-1);margin-bottom:6px}
+    .step-content p{font-size:13px;font-weight:300;line-height:1.7;color:var(--text-2);margin:0}
+    .policy-table{width:100%;border-collapse:collapse;margin:20px 0}
+    .policy-table th{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);background:var(--bg-2)}
+    .policy-table td{font-size:13px;font-weight:300;color:var(--text-2);padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;line-height:1.6}
+    .policy-table tr:last-child td{border-bottom:none}
+    .policy-table tr:hover td{background:rgba(255,255,255,.02)}
+    .td-label{font-weight:600!important;color:var(--text-1)!important;white-space:nowrap}
+    .badge{display:inline-block;padding:3px 10px;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+    .badge-gold{background:var(--gold-dim);color:var(--gold)}
+    .badge-green{background:rgba(52,211,153,.1);color:#34d399}
+    .badge-red{background:rgba(239,68,68,.1);color:#ef4444}
+    .page-footer{border-top:1px solid var(--border);padding:28px 32px;text-align:center}
+    .page-footer p{font-size:10px;color:var(--text-3);letter-spacing:.15em;text-transform:uppercase;font-weight:600}
+    @media(max-width:600px){.content-area{padding:32px 16px 60px}.tabs-inner{padding:0 8px}.tab-btn{padding:14px 14px;font-size:10px}.contact-grid{grid-template-columns:1fr}.page-header{padding:0 16px}}
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <a href="shop.html" class="back-link">← Back to Store</a>
+    <a href="shop.html" class="brand">ATLAS</a>
+  </header>
+
+  <div class="tabs-bar">
+    <div class="tabs-inner">
+      <button class="tab-btn active" onclick="showTab('returns',this)">Return Policy</button>
+      <button class="tab-btn" onclick="showTab('privacy',this)">Privacy Policy</button>
+      <button class="tab-btn" onclick="showTab('terms',this)">Terms of Use</button>
+      <button class="tab-btn" onclick="showTab('contact',this)">Contact Us</button>
+    </div>
+  </div>
+
+  <main class="content-area">
+
+    <!-- RETURN POLICY -->
+    <section id="tab-returns" class="page-section active">
+      <div class="section-header">
+        <span class="section-eyebrow">Return Policy</span>
+        <h1 class="section-title">Return &<br>Exchange</h1>
+        <p class="section-date">Last updated: January 2026</p>
+      </div>
+      <div class="prose">
+        <div class="highlight-box">
+          <p>At <strong>ATLAS</strong>, we stand behind every product we sell. If you're not completely satisfied with your purchase, you may return it within <strong>30 days</strong> of delivery — no questions asked.</p>
+        </div>
+        <h2>Return Eligibility</h2>
+        <ul>
+          <li>Item must be unused and in original condition with all tags attached</li>
+          <li>Original packaging must be intact and undamaged</li>
+          <li>Return must be initiated within 30 days of delivery date</li>
+          <li>Proof of purchase (order number or receipt) is required</li>
+          <li>Items marked as "Final Sale" are not eligible for return</li>
+        </ul>
+        <h2>How to Return — Step by Step</h2>
+        <div class="steps">
+          <div class="step"><span class="step-num">01</span><div class="step-content"><h3>Contact Us</h3><p>Email supportatlasstore@gmail.com with your order number and reason for return. We respond within 24 hours.</p></div></div>
+          <div class="step"><span class="step-num">02</span><div class="step-content"><h3>Approval & Label</h3><p>Once approved, we'll send you a prepaid return shipping label at no cost to you.</p></div></div>
+          <div class="step"><span class="step-num">03</span><div class="step-content"><h3>Ship the Item</h3><p>Pack securely, attach the label, and drop it off at any authorized carrier location.</p></div></div>
+          <div class="step"><span class="step-num">04</span><div class="step-content"><h3>Refund Processed</h3><p>After inspection (3–5 business days), a full refund is issued to your original payment method within 7 business days.</p></div></div>
+        </div>
+        <h2>Return Scenarios</h2>
+        <table class="policy-table">
+          <thead><tr><th>Scenario</th><th>Decision</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td class="td-label">Item arrived damaged</td><td><span class="badge badge-green">Always Accepted</span></td><td>Full refund + free return shipping</td></tr>
+            <tr><td class="td-label">Unused item within 30 days</td><td><span class="badge badge-green">Accepted</span></td><td>Full refund issued</td></tr>
+            <tr><td class="td-label">Change of mind after 30 days</td><td><span class="badge badge-red">Not Accepted</span></td><td>Return window has closed</td></tr>
+            <tr><td class="td-label">Used or damaged by customer</td><td><span class="badge badge-red">Not Accepted</span></td><td>Cannot be restocked</td></tr>
+            <tr><td class="td-label">Final Sale items</td><td><span class="badge badge-red">Not Accepted</span></td><td>Excluded from return policy</td></tr>
+          </tbody>
+        </table>
+        <h2>Exchanges</h2>
+        <p>Need a different size or color? We offer free exchanges within 30 days of delivery, subject to stock availability. Contact us to initiate an exchange.</p>
+        <h2>Non-Returnable Items</h2>
+        <ul>
+          <li>Personal accessories (socks, underwear, intimate apparel)</li>
+          <li>Custom or personalized items made to order</li>
+          <li>Items purchased during Final Sale promotions</li>
+          <li>Gift cards</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section id="tab-privacy" class="page-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Privacy Policy</span>
+        <h1 class="section-title">Your<br>Privacy</h1>
+        <p class="section-date">Last updated: January 2026</p>
+      </div>
+      <div class="prose">
+        <div class="highlight-box">
+          <p>We respect your privacy and are committed to protecting your personal data. This document explains what we collect, how we use it, and your rights.</p>
+        </div>
+        <h2>What Data We Collect</h2>
+        <table class="policy-table">
+          <thead><tr><th>Data Type</th><th>Purpose</th><th>Retention</th></tr></thead>
+          <tbody>
+            <tr><td class="td-label">Name & Email</td><td>Order processing and communication</td><td>3 years</td></tr>
+            <tr><td class="td-label">Shipping Address</td><td>Order delivery</td><td>3 years</td></tr>
+            <tr><td class="td-label">Payment Data</td><td>Transaction processing via PayPal</td><td>Not stored by us</td></tr>
+            <tr><td class="td-label">Browsing Data (cookies)</td><td>Improving user experience</td><td>30 days</td></tr>
+          </tbody>
+        </table>
+        <h2>How We Protect Your Data</h2>
+        <ul>
+          <li>All connections encrypted via HTTPS/TLS</li>
+          <li>Payment data processed exclusively by PayPal — never stored on our servers</li>
+          <li>We never sell or share your data with third parties for marketing</li>
+          <li>Access restricted to authorized personnel only</li>
+          <li>Regular security audits conducted</li>
+        </ul>
+        <h2>Your Rights</h2>
+        <ul>
+          <li><strong>Right of Access:</strong> Request a copy of your personal data at any time</li>
+          <li><strong>Right to Rectification:</strong> Correct any inaccurate data we hold</li>
+          <li><strong>Right to Erasure:</strong> Request deletion of your data (subject to legal exceptions)</li>
+          <li><strong>Right to Object:</strong> Object to processing for marketing purposes</li>
+          <li><strong>Right to Portability:</strong> Receive your data in a portable, machine-readable format</li>
+        </ul>
+        <h2>Cookies</h2>
+        <p>We use essential cookies (shopping cart functionality) and optional cookies to improve your experience. Manage cookie settings through your browser at any time.</p>
+        <h2>Third-Party Services</h2>
+        <ul>
+          <li><strong>PayPal:</strong> Payment processing — subject to PayPal's privacy policy</li>
+          <li><strong>CJ Dropshipping:</strong> Order fulfillment and shipping</li>
+          <li><strong>Google Fonts:</strong> Font delivery — no personal data shared</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>For privacy inquiries: <strong>privacy@atlas-store.com</strong></p>
+      </div>
+    </section>
+
+    <!-- TERMS OF USE -->
+    <section id="tab-terms" class="page-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Terms of Use</span>
+        <h1 class="section-title">Terms &<br>Conditions</h1>
+        <p class="section-date">Last updated: January 2026</p>
+      </div>
+      <div class="prose">
+        <div class="highlight-box">
+          <p>By using the <strong>ATLAS</strong> store, you agree to the following terms and conditions. Please read them carefully before making any purchase.</p>
+        </div>
+        <h2>Acceptance of Terms</h2>
+        <p>By accessing this website and making any purchase, you confirm that you have read, understood, and agreed to these terms. If you do not agree, please do not use this website.</p>
+        <h2>Eligibility</h2>
+        <ul>
+          <li>You must be at least 18 years of age to complete a purchase</li>
+          <li>You must provide accurate and truthful information when placing orders</li>
+          <li>You are responsible for the confidentiality of your account credentials</li>
+        </ul>
+        <h2>Orders & Payment</h2>
+        <ul>
+          <li>All prices are listed in US Dollars (USD)</li>
+          <li>An order is confirmed only after successful payment has been processed</li>
+          <li>We reserve the right to refuse any order for legitimate reasons</li>
+          <li>In the event of a payment failure, you will be notified immediately</li>
+        </ul>
+        <h2>Shipping & Delivery</h2>
+        <ul>
+          <li>Shipping timeframes are estimates and not guaranteed</li>
+          <li>We are not responsible for delays beyond our control (customs, exceptional events)</li>
+          <li>Risk of loss transfers to you once the package has been handed to the carrier</li>
+        </ul>
+        <h2>Intellectual Property</h2>
+        <p>All content on this website — including logos, images, text, and designs — is the exclusive property of ATLAS and protected by intellectual property law. Reproduction without prior written permission is strictly prohibited.</p>
+        <h2>Limitation of Liability</h2>
+        <p>ATLAS shall not be liable for indirect or incidental damages from the use of our products or services. Our maximum liability shall not exceed the value of the order in question.</p>
+        <h2>Amendments</h2>
+        <p>We reserve the right to modify these terms at any time. Continued use of the website after any amendment constitutes acceptance of the updated terms.</p>
+        <h2>Contact</h2>
+        <p>For legal inquiries: <strong>legal@atlas-store.com</strong></p>
+      </div>
+    </section>
+
+    <!-- CONTACT US -->
+    <section id="tab-contact" class="page-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Contact Us</span>
+        <h1 class="section-title">Get In<br>Touch</h1>
+        <p class="section-date">We respond within 24 hours on business days</p>
+      </div>
+      <div class="prose">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="contact-card-icon">📧</span>
+            <span class="contact-card-label">Email Support</span>
+            <a href="mailto:supportatlasstore@gmail.com" class="contact-card-val">supportatlasstore@gmail.com</a>
+            <span class="contact-card-sub">Orders, shipping & general inquiries</span>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-icon">🔒</span>
+            <span class="contact-card-label">Privacy & Legal</span>
+            <a href="mailto:privacy@atlas-store.com" class="contact-card-val">privacy@atlas-store.com</a>
+            <span class="contact-card-sub">Data requests and legal matters</span>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-icon">📸</span>
+            <span class="contact-card-label">Instagram</span>
+            <a href="#" class="contact-card-val">@atlas.official</a>
+            <span class="contact-card-sub">New drops and exclusive previews</span>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-icon">💬</span>
+            <span class="contact-card-label">Discord</span>
+            <a href="#" class="contact-card-val">discord.gg/atlas</a>
+            <span class="contact-card-sub">Community and exclusive releases</span>
+          </div>
+        </div>
+        <h2>Support Hours</h2>
+        <table class="policy-table">
+          <thead><tr><th>Day</th><th>Hours (GST)</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="td-label">Monday – Friday</td><td>9:00 AM – 6:00 PM</td><td><span class="badge badge-green">Available</span></td></tr>
+            <tr><td class="td-label">Saturday</td><td>10:00 AM – 2:00 PM</td><td><span class="badge badge-gold">Limited</span></td></tr>
+            <tr><td class="td-label">Sunday</td><td>Closed</td><td><span class="badge badge-red">Closed</span></td></tr>
+          </tbody>
+        </table>
+        <h2>Frequently Asked Questions</h2>
+        <div class="steps">
+          <div class="step"><span class="step-num">?</span><div class="step-content"><h3>How do I track my order?</h3><p>You'll receive an email with a tracking number and direct link as soon as your order ships.</p></div></div>
+          <div class="step"><span class="step-num">?</span><div class="step-content"><h3>Do you ship internationally?</h3><p>Yes, we ship to most countries worldwide. Delivery is 7–21 business days depending on location.</p></div></div>
+          <div class="step"><span class="step-num">?</span><div class="step-content"><h3>How do I find my correct size?</h3><p>Each product includes a detailed size guide. Contact us if you're between sizes.</p></div></div>
+          <div class="step"><span class="step-num">?</span><div class="step-content"><h3>Is checkout secure?</h3><p>Yes. All payments are processed through PayPal with full encryption. Your card details never pass through our servers.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>© 2026 ATLAS BRAND — All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function showTab(name, btn) {
+      document.querySelectorAll(".page-section").forEach(function(s){s.classList.remove("active");});
+      document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});
+      var s = document.getElementById("tab-" + name);
+      if (s) s.classList.add("active");
+      if (btn) btn.classList.add("active");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    var hash = window.location.hash.replace("#","");
+    var valid = ["returns","privacy","terms","contact"];
+    if (valid.indexOf(hash) !== -1) {
+      var btn = document.querySelector('[onclick*="' + hash + '"]');
+      document.querySelectorAll(".page-section").forEach(function(s){s.classList.remove("active");});
+      document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.remove("active");});
+      var s = document.getElementById("tab-" + hash);
+      if (s) s.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+  </script>
+</body>
+</html>
